@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Media Team Checklist — Bells University Church</title>
+<style>
+  :root {
+    --bg: #08090C;
+    --surface: #0F1117;
+    --surface2: #141720;
+    --border: #1C2030;
+    --gold: #C9952A;
+    --gold-light: #FDF3DC;
+    --gold-text: #F0C060;
+    --text: #E8EAF0;
+    --mid: #8892A4;
+    --dim: #4A5268;
+    --green: #2DD4BF;
+    --green-bg: #0D2E2A;
+    --red: #F87171;
+    --purple: #A78BFA;
+    --pink: #F472B6;
+    --orange: #FB923C;
+    --emerald: #34D399;
+    --blue: #60A5FA;
+    --rose: #F87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ─────────────────────────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,9,12,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; }
+  .topbar-logo {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .topbar-sub { font-size: 11px; color: var(--dim); display: none; }
+  @media(min-width:480px){ .topbar-sub { display: block; } }
+
+  .reset-btn {
+    font-size: 11px;
+    color: var(--dim);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { color: var(--red); border-color: var(--red); }
+
+  /* ── PROGRAM TABS ─────────────────────────────────────── */
+  .program-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 14px 20px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .program-nav::-webkit-scrollbar { display: none; }
+
+  .prog-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--mid);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .prog-btn.active {
+    font-weight: 700;
+  }
+  .prog-btn .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────── */
+  .main { max-width: 680px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* progress card */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-info { flex: 1; }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-name { font-size: 13px; font-weight: 700; }
+  .progress-count { font-size: 12px; color: var(--dim); }
+  .progress-bar-bg {
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  /* note card */
+  .note-card {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    font-style: italic;
+    border-left: 3px solid;
+  }
+
+  /* phase block */
+  .phase-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+  .phase-label-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-bar { width: 3px; height: 16px; border-radius: 2px; }
+  .phase-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .phase-count { font-size: 11px; color: var(--dim); }
+
+  /* check item */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+    transition: all 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-item:hover { background: var(--surface2); }
+  .check-item.checked {
+    background: var(--green-bg);
+    border-color: rgba(45,212,191,0.2);
+  }
+  .checkbox {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .check-item.checked .checkbox {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checkbox svg { display: none; }
+  .check-item.checked .checkbox svg { display: block; }
+  .check-label {
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-label {
+    color: var(--mid);
+    text-decoration: line-through;
+  }
+
+  /* complete banner */
+  .complete-banner {
+    background: var(--green-bg);
+    border: 1px solid rgba(45,212,191,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 24px;
+    display: none;
+  }
+  .complete-banner.show { display: block; }
+  .complete-banner p:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .complete-banner p:last-child { font-size: 12px; color: var(--mid); }
+
+  /* sub-phase (BBC sessions) */
+  .sub-phase-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rose);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 18px 0 8px;
+    padding: 6px 10px;
+    background: rgba(248,113,113,0.08);
+    border-radius: 6px;
+    border-left: 3px solid var(--rose);
+  }
+
+  /* install banner */
+  .install-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .install-text { font-size: 12px; color: var(--mid); line-height: 1.5; }
+  .install-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+  .install-btn {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(201,149,42,0.1);
+    border: 1px solid rgba(201,149,42,0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .install-btn:hover { background: rgba(201,149,42,0.2); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">✦ Media Team</span>
+    <span class="topbar-sub">Program Checklists</span>
+  </div>
+  <button class="reset-btn" onclick="resetCurrent()">Reset</button>
+</div>
+
+<div class="program-nav" id="progNav"></div>
+
+<div class="main">
+  <div id="installBanner" class="install-banner" style="display:none">
+    <div class="install-text">
+      <strong>Add to Home Screen</strong>
+      Save this page to your phone for quick access at every program.
+    </div>
+    <button class="install-btn" id="installBtn">Install</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-info">
+      <div class="progress-top">
+        <span class="progress-name" id="progName"></span>
+        <span class="progress-count" id="progCount"></span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="noteCard" class="note-card"></div>
+  <div id="checklistBody"></div>
+  <div class="complete-banner" id="completeBanner">
+    <p>✓ Checklist complete</p>
+    <p>You were prepared. Now go execute.</p>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const PROGRAMS = [
+  { id:"sunday",      label:"Sunday Service",       icon:"✦", color:"#A78BFA" },
+  { id:"special",     label:"Special Program",       icon:"◈", color:"#F472B6" },
+  { id:"play",        label:"Live Play / Drama",     icon:"◉", color:"#FB923C" },
+  { id:"expressions", label:"Expressions",           icon:"◇", color:"#34D399" },
+  { id:"joyful",      label:"Joyful Noise",          icon:"♦", color:"#60A5FA" },
+  { id:"bbc",         label:"BBC (3-Day)",           icon:"▣", color:"#F87171" },
+];
+
+const DATA = {
+  sunday: {
+    color: "#A78BFA",
+    note: "Consistency is the Sunday standard. People come back every week — the quality they see shapes what they expect of God's house.",
+    phases: [
+      { id:"pre", label:"Pre-Program", items:[
+        "All cameras charged + memory cards cleared and formatted",
+        "Tripods, lenses, cables — full equipment check done",
+        "Roles assigned: who covers worship, who covers the word, who covers atmosphere/candids",
+        "Check hall lighting in advance — know your settings before service starts",
+        "Coordinate with AV team on timing and any special segments",
+        "Graphics/lower thirds ready if displaying on screen",
+        "Shot list confirmed — key moments you must not miss",
+      ]},
+      { id:"during", label:"During Program", items:[
+        "In position before the service begins — not during the first song",
+        "Worship coverage: atmosphere, congregation moments, peak moments — not just the stage",
+        "The Word: speaker frames, reaction shots, altar call if applicable",
+        "Prayer segment: don't pack up early — these are often the most powerful frames",
+        "Candid coverage throughout — the moments between the program moments",
+        "If live posting: one person handles it, no one else distracted by phones",
+        "Note your best frames mentally so editing is faster",
+      ]},
+      { id:"post", label:"Post-Program", items:[
+        "Back up all cards immediately — before leaving the hall",
+        "Cull and select best shots within 24 hours",
+        "Edit and post within the agreed team timeline",
+        "Caption should carry the moment, not just describe it",
+        "Archive raw files in the team drive with the date label",
+        "Brief debrief: one thing that went well, one thing to fix next Sunday",
+      ]},
+    ]
+  },
+  special: {
+    color: "#F472B6",
+    note: "Special programs carry a specific theme. The content must feel like it belongs to that moment — not like a repeat of last Sunday.",
+    phases: [
+      { id:"pre", label:"Pre-Program", items:[
+        "Get the program brief from leadership: theme, key moments, expected flow",
+        "Design team: graphics, title cards, and event branding confirmed before the day",
+        "Shot list built around the program's three elements: Word, Worship, Prayer — each distinct",
+        "Roles assigned per segment — nobody covers everything",
+        "Equipment check with attention to any special staging or setup",
+        "Know the speaker(s) and worship leads in advance",
+        "Lighting scout if venue or setup differs from the usual",
+      ]},
+      { id:"during", label:"During Program", items:[
+        "Cover each segment with its own distinct feel — Worship ≠ Word ≠ Prayer",
+        "Worship: atmosphere-first, congregation moments, musical peaks",
+        "Word: intentional speaker framing, key quote moments, congregation response",
+        "Prayer: don't stop shooting — these are often the frames that carry the most weight",
+        "Capture transitions and in-between moments — those tell the story too",
+        "If there are multiple sessions: treat each one fresh, not like a continuation",
+      ]},
+      { id:"post", label:"Post-Program", items:[
+        "Same-day backup of all footage and stills",
+        "Post highlights within 24 hours while the moment is still alive",
+        "Content should reflect the program's theme — not just 'we had church'",
+        "Recap graphic or video for the program as a whole",
+        "Archive with program name + date in the team drive",
+      ]},
+    ]
+  },
+  play: {
+    color: "#FB923C",
+    note: "Drama is storytelling. Your job is to document it without disturbing it — and to capture what the audience felt, not just what happened on stage.",
+    phases: [
+      { id:"pre", label:"Pre-Program", items:[
+        "Attend at least one rehearsal — know the story arc and the peak moments",
+        "Coordinate with the director: agreed positions that don't block the audience's sightlines",
+        "Prepare for low-light — dial in your settings before the performance, not during",
+        "Shot list built around key dramatic scenes and emotional climaxes",
+        "Check if audio recording is needed and coordinate with sound team",
+        "Assign roles: stage coverage, audience reaction, wide establishing shots",
+        "Silence all devices — no notification sounds during the performance",
+      ]},
+      { id:"during", label:"During Program", items:[
+        "Minimal movement — repositioning should happen only during scene transitions",
+        "Cover the performance AND the audience — their reactions are part of the story",
+        "Climactic scenes: multiple angles if possible — these are your hero frames",
+        "Detail shots: props, expressions, hands, feet — what makes the moment human",
+        "If video: capture full key scenes, not just fragments",
+        "Stay present until the final bow — the ending matters",
+      ]},
+      { id:"post", label:"Post-Program", items:[
+        "Immediate backup — drama content is irreplaceable, it won't be repeated",
+        "Highlight reel should follow the emotional arc of the play, not just random moments",
+        "If audio sync is involved, address it in editing before anything else",
+        "Audience reaction clips can be powerful — consider including them",
+        "Get sign-off from the drama team before posting if they have preferences",
+      ]},
+    ]
+  },
+  expressions: {
+    color: "#34D399",
+    note: "Expressions is a creative showcase. The content should feel as creative as the work being displayed — not like documentation.",
+    phases: [
+      { id:"pre", label:"Pre-Program", items:[
+        "Know what's being performed or displayed — visit setup if possible",
+        "Coordinate with performers for pre-event setup and behind-the-scenes shots",
+        "Determine if there's a gallery, display, or walkthrough element to document",
+        "Equipment: consider a wider lens for room coverage and ambient mood",
+        "Plan for varied formats: portrait, landscape, close-up detail, wide context",
+        "Brief the team: we're not just documenting — we're creating content that matches the energy",
+      ]},
+      { id:"during", label:"During Program", items:[
+        "Cover the experience, not just the output — how people move through it",
+        "Detail shots of creative work: textures, layers, craft — what makes it worth stopping for",
+        "Audience engagement and reactions: the work landing is the story",
+        "Behind-the-scenes frames where appropriate",
+        "Multiple performers/pieces: give each one dedicated coverage",
+        "Capture the room — full atmosphere shots at peak crowd moments",
+      ]},
+      { id:"post", label:"Post-Program", items:[
+        "Content should match the creative energy of the event — not look corporate",
+        "Feature individual creators if possible — not just the collective output",
+        "Carousel or multi-image posts work well for showcasing multiple works",
+        "Archive with creator names tagged where possible for future reference",
+      ]},
+    ]
+  },
+  joyful: {
+    color: "#60A5FA",
+    note: "Joyful Noise is pure worship. The work here isn't to document a concert — it's to carry the atmosphere of an encounter.",
+    phases: [
+      { id:"pre", label:"Pre-Program", items:[
+        "Coordinate with worship team: know the set list and any key moments planned",
+        "Scout the lighting — JN often runs atmospheric, low, and dynamic. Know this in advance",
+        "Extra batteries and memory: this is a longer, high-intensity experience",
+        "Plan for movement — worship sets are dynamic. Static shots alone won't do it",
+        "Assign roles: stage/musicians, congregation worship, atmospheric/environmental",
+        "Decide in advance: what moments are must-capture? Agree before the doors open",
+        "If video: plan for at least one full song capture for content",
+      ]},
+      { id:"during", label:"During Program", items:[
+        "Congregation worship moments are the story — musicians support it, don't over-index on stage",
+        "Peak moments: when the room breaks open — be ready, not reacting",
+        "Atmospheric frames: lights, hands raised, closed eyes",
+        "Move intentionally and slowly — erratic movement reads in the footage",
+        "If it's a long set: pace yourself and your memory cards",
+        "Don't miss the quiet moments — often more powerful than the loud ones",
+      ]},
+      { id:"post", label:"Post-Program", items:[
+        "Content should feel like the experience felt — atmospheric, not flat",
+        "Music-led content: if posting video, lead with the sound. Pair frames to the worship",
+        "Highlight the encounter, not just the event — people should feel something watching it",
+        "Quick turnaround on at least one post: momentum dies if content is too delayed",
+        "Full archive before anyone leaves with a card",
+      ]},
+    ]
+  },
+  bbc: {
+    color: "#F87171",
+    note: "BBC is a marathon. Roles must be clear, energy must be managed, and content must keep flowing across all three days — not just arrive at the end.",
+    phases: [
+      { id:"pre", label:"Pre-Event Setup", items:[
+        "Three-day shot plan built before Day 1 begins — sessions, speakers, key moments mapped out",
+        "Roles assigned per session — nobody covers everything across three days",
+        "Coordinate with guest speakers' teams on recording permissions in advance",
+        "Storage plan confirmed: three days of footage needs dedicated space",
+        "Branding and graphics kit ready and consistent across all sessions",
+        "Social content cadence agreed: who posts between sessions, what format",
+        "Equipment check Day 1 morning: full inventory, every item accounted for",
+      ]},
+      { id:"s1", label:"Session 1 Check", subLabel:true, items:[
+        "In position before guests arrive — establish the room before it fills",
+        "Capture the opening: the first session sets the tone for all content",
+        "Speaker coverage: framing, key moments, congregation engagement",
+        "Worship coverage: treat it as its own event within the event",
+        "End of session: group frames, candids, any altar/prayer moments",
+        "Post at least one piece of content before Session 2 begins",
+        "Quick team debrief: what to fix for Session 2",
+      ]},
+      { id:"s2", label:"Sessions 2–3 Check", subLabel:true, items:[
+        "Review Session 1 content — adjust style or angle if something isn't working",
+        "Maintain energy: fatigue starts here, quality must not drop",
+        "Vary the content format — don't post the same type of frame repeatedly",
+        "Cover the between-session moments: fellowship, movement, texture of the event",
+        "Confirm storage has not run short — check cards and drives",
+        "End of Day 1: full backup of everything shot, before anyone leaves",
+      ]},
+      { id:"s3", label:"Final Day & Recap", subLabel:true, items:[
+        "Closing session gets the same energy as the opening — not less",
+        "Capture the farewell and send-off moments: these define the event recap",
+        "Group frames with guests and invited speakers — plan this, don't improvise it",
+        "Final content push: close the event story on social before the crowd disperses",
+        "Full final backup of all three days — every card, every device",
+        "Team debrief: what this BBC taught us, what we carry into the next one",
+        "Post-event recap content within 48 hours while memory is fresh",
+      ]},
+    ]
+  },
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let current = "sunday";
+let checks = {}; // { programId: { phaseId_index: bool } }
+
+function storageKey(prog, phase, idx) { return `mc_${prog}_${phase}_${idx}`; }
+
+function loadChecks() {
+  PROGRAMS.forEach(p => {
+    checks[p.id] = {};
+    const prog = DATA[p.id];
+    prog.phases.forEach(ph => {
+      ph.items.forEach((_, i) => {
+        const val = localStorage.getItem(storageKey(p.id, ph.id, i));
+        checks[p.id][ph.id + "_" + i] = val === "1";
+      });
+    });
+  });
+}
+
+function saveCheck(prog, phase, idx, val) {
+  localStorage.setItem(storageKey(prog, phase, idx), val ? "1" : "0");
+}
+
+function getTotals(progId) {
+  const prog = DATA[progId];
+  let total = 0, done = 0;
+  prog.phases.forEach(ph => {
+    ph.items.forEach((_, i) => {
+      total++;
+      if (checks[progId][ph.id + "_" + i]) done++;
+    });
+  });
+  return { total, done };
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function renderNav() {
+  const nav = document.getElementById("progNav");
+  nav.innerHTML = "";
+  PROGRAMS.forEach(p => {
+    const btn = document.createElement("button");
+    btn.className = "prog-btn" + (p.id === current ? " active" : "");
+    btn.style.borderColor = p.id === current ? p.color + "60" : "";
+    btn.style.color = p.id === current ? p.color : "";
+    btn.style.background = p.id === current ? p.color + "15" : "";
+    btn.innerHTML = `<span class="dot" style="background:${p.color}"></span>${p.label}`;
+    btn.onclick = () => { current = p.id; render(); };
+    nav.appendChild(btn);
+  });
+}
+
+function renderProgress() {
+  const prog = DATA[current];
+  const p = PROGRAMS.find(x => x.id === current);
+  const { total, done } = getTotals(current);
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById("progName").textContent = p.label;
+  document.getElementById("progName").style.color = prog.color;
+  document.getElementById("progCount").textContent = `${done}/${total} · ${pct}%`;
+  document.getElementById("progCount").style.color = pct === 100 ? "#2DD4BF" : "#4A5268";
+
+  const bar = document.getElementById("progBar");
+  bar.style.width = pct + "%";
+  bar.style.background = pct === 100 ? "#2DD4BF" : prog.color;
+
+  const banner = document.getElementById("completeBanner");
+  banner.classList.toggle("show", pct === 100);
+}
+
+function renderNote() {
+  const prog = DATA[current];
+  const card = document.getElementById("noteCard");
+  card.textContent = prog.note;
+  card.style.background = prog.color + "10";
+  card.style.borderLeftColor = prog.color;
+  card.style.color = prog.color;
+}
+
+function renderChecklist() {
+  const prog = DATA[current];
+  const body = document.getElementById("checklistBody");
+  body.innerHTML = "";
+
+  prog.phases.forEach(ph => {
+    const { total: phTotal, done: phDone } = (() => {
+      let t=0, d=0;
+      ph.items.forEach((_,i) => { t++; if(checks[current][ph.id+"_"+i]) d++; });
+      return { total: t, done: d };
+    })();
+
+    if (ph.subLabel) {
+      const sub = document.createElement("div");
+      sub.className = "sub-phase-title";
+      sub.textContent = ph.label;
+      body.appendChild(sub);
+    } else {
+      const hdr = document.createElement("div");
+      hdr.className = "phase-label";
+      hdr.innerHTML = `
+        <div class="phase-label-left">
+          <div class="phase-bar" style="background:${prog.color}"></div>
+          <span class="phase-title">${ph.label}</span>
+        </div>
+        <span class="phase-count">${phDone}/${phTotal}</span>
+      `;
+      body.appendChild(hdr);
+    }
+
+    ph.items.forEach((item, i) => {
+      const key = ph.id + "_" + i;
+      const checked = checks[current][key];
+      const row = document.createElement("div");
+      row.className = "check-item" + (checked ? " checked" : "");
+      row.innerHTML = `
+        <div class="checkbox">
+          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+            <path d="M1 4L3.5 6.5L9 1" stroke="#08090C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="check-label">${item}</span>
+      `;
+      row.onclick = () => {
+        const newVal = !checks[current][key];
+        checks[current][key] = newVal;
+        saveCheck(current, ph.id, i, newVal);
+        row.classList.toggle("checked", newVal);
+        renderProgress();
+      };
+      body.appendChild(row);
+    });
+  });
+}
+
+function render() {
+  renderNav();
+  renderNote();
+  renderChecklist();
+  renderProgress();
+}
+
+function resetCurrent() {
+  if (!confirm(`Reset all checks for this program?`)) return;
+  const prog = DATA[current];
+  prog.phases.forEach(ph => {
+    ph.items.forEach((_, i) => {
+      const key = ph.id + "_" + i;
+      checks[current][key] = false;
+      localStorage.removeItem(storageKey(current, ph.id, i));
+    });
+  });
+  render();
+}
+
+// ── PWA INSTALL ───────────────────────────────────────────────────────────────
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBanner").style.display = "flex";
+});
+document.getElementById("installBtn").onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === "accepted") document.getElementById("installBanner").style.display = "none";
+  deferredPrompt = null;
+};
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadChecks();
+render();
+</script>
+</body>
+</html>
